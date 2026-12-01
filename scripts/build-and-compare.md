@@ -1,6 +1,6 @@
-# Percolator Round 4 — Build & Compare Protocol
+# Percolator Round 4 — Build & ELF Hash Comparison Protocol
 
-This document explains how to build `percolator-lean` from source and compare the built `.so` ELF binaries against the deployed mainnet program accounts. Any mismatch indicates a potential compiler/runtime deviation — the exact boundary that formal Lean 4 proofs do NOT cover.
+This document explains how to build `percolator-lean` from source and compare the built `.so` ELF binaries against the deployed mainnet program accounts.
 
 ## Prerequisites (Linux or WSL2)
 
@@ -73,7 +73,7 @@ SOLANA_RPC_URL=https://api.mainnet-beta.solana.com npx tsx scripts/compare-elf-h
 This will:
 1. Fetch each deployed program's full code account from mainnet
 2. Compute SHA256 of the full code
-3. Compare against your locally-built `.so` files (if you pass `--local-dir build/`)
+3. Compare against your locally-built `.so` files (if you pass `--local-dir ./build/`)
 4. Report any mismatches
 
 ### If Sizes Match but Hashes Differ
